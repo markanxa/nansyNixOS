@@ -1,0 +1,34 @@
+{ pkgs, config, lib, ... }: {
+
+  home.packages = with pkgs; [
+    hyprland
+    quickshell
+    matugen
+    swayosd
+    gpu-screen-recorder  # Запись экрана
+    satty                # Редактор скриншотов
+    wl-clipboard         # Даст команду wl-copy
+    pulseaudio           # Даст команду pactl
+    zbar                 # Даст команду zbarimg
+    socat
+    jq
+    grim
+    slurp
+    awww # ИСПРАВЛЕНО: новое название swww в unstable
+    # Добавим python с библиотеками, которые нужны автору для скриптов
+    (python3.withPackages (ps: with ps; [ requests pyyaml ]))
+  ];
+
+  # Отключаем встроенный в Home Manager модуль Hyprland,
+  # так как мы используем сырой конфиг автора
+  wayland.windowManager.hyprland.enable = lib.mkForce false;
+
+  # Создаем симлинки на папки из Downloads
+  xdg.configFile."hypr".source = config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/Downloads/hypr/nixos-configuration-master/config/sessions/hyprland";
+
+  #xdg.configFile."quickshell".source = config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/Downloads/hypr/nixos-configuration-master/config/sessions/hyprland/quickshell";
+
+  # Пробрасываем Kitty автора (мы отключили твой kitty.nix в bundle.nix)
+  #xdg.configFile."kitty".source = config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/Downloads/hypr/nixos-configuration-master/config/programs/kitty";
+
+}

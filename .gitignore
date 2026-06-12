@@ -1,0 +1,3 @@
+# /etc/nixos/.gitignore
+secrets.nix
+# можно скрыть конкретные файлы с паролями
