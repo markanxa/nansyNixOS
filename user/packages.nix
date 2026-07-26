@@ -60,6 +60,8 @@ nix-ld = { # Имитация файловой системы обычного �
         kdePackages.qtsvg
         kdePackages.qtimageformats
         util-linux
+        waybar
+        hyprpaper
         zlib
         zstd
         mesa

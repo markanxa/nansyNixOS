@@ -5,7 +5,7 @@
   imports = [
     inputs.stylix.homeModules.stylix
     ./user/home-manager/bundle.nix
-    #./hyprland.nix
+    ./user/hyprland.nix
   ];
 
   # ВСТАВЬТЕ БЛОК XDG СЮДА (на уровень home или рядом с ним)
